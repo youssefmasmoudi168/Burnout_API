@@ -1,0 +1,28 @@
+project:
+  name: "mental_health_turnover_api"
+  version: "1.0.0"
+  environment: "production"
+
+features:
+  numeric:
+    - "Stress Level"
+    - "Job Satisfaction"
+    - "Mental Health Absences"
+
+  ordinal:
+    - "Burnout Frequency"
+
+  nominal:
+    - "Employee Type"
+    - "Department"
+    - "Workplace Factor"
+
+  binary:
+    - "Access to EAPs"
+
+mlflow:
+  tracking_uri: "https://dagshub.com/youssefmasmoudi16/Burnout_MLOps.mlflow"
+  dagshub_user: "youssefmasmoudi16"
+  dagshub_repo: "Burnout_MLOps"
+  registry_name: "mental_health_model"
+  stage: "Production"
