@@ -4,17 +4,15 @@ import joblib
 from pathlib import Path
 
 def setup_mlflow(config):
-    os.environ.setdefault(
-        "MLFLOW_TRACKING_USERNAME",
-        config["mlflow"]["dagshub_user"]
-    )
-    os.environ.setdefault(
-        "MLFLOW_TRACKING_PASSWORD",
-        os.getenv("DAGSHUB_TOKEN", "")
-    )
+    # Tracking URI from config
+    mlflow.set_tracking_uri(config["mlflow"]["tracking_uri"])
 
-    uri = f"https://dagshub.com/{config['mlflow']['dagshub_user']}/{config['mlflow']['dagshub_repo']}.mlflow"
-    mlflow.set_tracking_uri(uri)
+    # Credentials ONLY from environment
+    if "MLFLOW_TRACKING_USERNAME" not in os.environ:
+        os.environ["MLFLOW_TRACKING_USERNAME"] = os.getenv("DAGSHUB_USER", "")
+
+    if "MLFLOW_TRACKING_PASSWORD" not in os.environ:
+        os.environ["MLFLOW_TRACKING_PASSWORD"] = os.getenv("DAGSHUB_TOKEN", "")
 
 def load_resources(config):
     preprocessor = joblib.load(Path("models/preprocessor.pkl"))

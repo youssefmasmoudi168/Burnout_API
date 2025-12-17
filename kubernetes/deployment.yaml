@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: turnover-api
+  namespace: ml-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: turnover-api
+  template:
+    metadata:
+      labels:
+        app: turnover-api
+    spec:
+      containers:
+        - name: api
+          image: youssefmasmoudi/burnout-api:4
+          ports:
+            - containerPort: 5000
+
+          env:
+            - name: DAGSHUB_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: dagshub-secret
+                  key: DAGSHUB_TOKEN
+
+          volumeMounts:
+            - name: inference-logs
+              mountPath: /app/data/inference
+
+      volumes:
+        - name: inference-logs
+          persistentVolumeClaim:
+            claimName: inference-logs-pvc
