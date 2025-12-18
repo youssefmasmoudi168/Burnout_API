@@ -7,6 +7,15 @@ data:
   prometheus.yml: |
     global:
       scrape_interval: 15s
+    
+    alerting:
+      alertmanagers:
+      - static_configs:
+        - targets:
+            - alertmanager.monitoring.svc.cluster.local:9093
+
+    rule_files:
+      - /etc/prometheus/rules/*.yml
 
     scrape_configs:
       - job_name: "turnover-api"
@@ -14,3 +23,9 @@ data:
         static_configs:
           - targets:
               - turnover-api.ml-api.svc.cluster.local:80
+
+      - job_name: "evidently-drift"
+        metrics_path: /drift_metrics.prom
+        static_configs:
+          - targets:
+              - evidently-report-ui.ml-api.svc.cluster.local

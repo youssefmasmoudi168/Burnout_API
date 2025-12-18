@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reference-data-loader
+  namespace: ml-api
+spec:
+  containers:
+    - name: loader
+      image: busybox
+      command: ["sleep", "3600"]
+      volumeMounts:
+        - name: reference-data
+          mountPath: /data/reference
+  volumes:
+    - name: reference-data
+      persistentVolumeClaim:
+        claimName: reference-data-pvc
