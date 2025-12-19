@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: turnover-frontend
+  namespace: ml-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: turnover-frontend
+  template:
+    metadata:
+      labels:
+        app: turnover-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: youssefmasmoudi/burnout-front:3
+          ports:
+            - containerPort: 80
